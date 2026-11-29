@@ -26,6 +26,9 @@
   "trustedDependencies": [
     "lefthook",
   ],
+  "patchedDependencies": {
+    "typedoc@0.28.20": "patches/typedoc@0.28.20.patch",
+  },
   "overrides": {
     "katex": "0.18.11",
     "minimatch": "11.0.3",

@@ -15,6 +15,12 @@ bun run prose:sync   # fetches Vale's style packages; needed once before `check`
 the staged changes on every commit and the whole history on every push, and CI
 scans the whole history again on every pull request.
 
+## TypeDoc patch
+
+The `minimatch` override is a major TypeDoc doesn't ask for, so `patches/` carries
+the matching TypeDoc fix. A TypeDoc bump drops the patch: keep
+`test/typedoc-glob.test.ts` green, or carry the patch forward.
+
 ## Workflow
 
 - The failing test comes first, then the least code that makes it pass, then
