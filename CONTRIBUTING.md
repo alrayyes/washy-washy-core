@@ -50,6 +50,11 @@ the matching TypeDoc fix. A TypeDoc bump drops the patch: keep
 - Releases are cut by a release pull request that release-please keeps open.
   It merges itself once green, and `release.yml` then tags it and publishes to
   npm. Don't edit the version or `CHANGELOG.md` by hand.
+- Dependabot pull requests merge themselves once green.
+  `dependabot-auto-merge.yml` arms that with the `RELEASE_TOKEN` Actions
+  secret, which its `pull_request_target` trigger can read. If the secret is
+  empty the merge still happens, but it starts no workflow run, so `main` goes
+  unchecked and the bump unreleased. An expired token fails the job instead.
 - To force a version when nothing releasable has landed, put a
   `Release-As: x.y.z` footer on a commit that changes a file. release-please
   skips a commit here if it's empty or only touches the `exclude-paths` in
