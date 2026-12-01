@@ -33,6 +33,7 @@ logs
 .tools
 styles/Google
 styles/proselint
+styles/.vale-packages
 
 # assembled by the pages job in ci.yml
 site

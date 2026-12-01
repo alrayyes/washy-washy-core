@@ -48,7 +48,7 @@
     "lint:yaml": "prettier --check \"**/*.{yml,yaml}\"",
     "mutation": "stryker run",
     "prepare": "lefthook install",
-    "prose:sync": "bun run scripts/install-vale.ts && .tools/vale sync",
+    "prose:sync": "bun run scripts/install-vale.ts && PATH=\".tools:$PATH\" ./scripts/sync-vale-styles.sh",
     "schema": "ts-json-schema-generator --path src/config.ts --type Config --tsconfig tsconfig.json -o schema/config.schema.json && biome format --write schema/config.schema.json",
     "test": "bun test",
     "typecheck": "tsc --noEmit"
