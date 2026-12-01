@@ -32,7 +32,8 @@ jobs:
       # run, so main would go unchecked and a fix: bump unreleased (#171). It is
       # the Actions secret: pull_request_target against main reads those, even
       # when Dependabot is the actor. If it is empty the merge still happens,
-      # with GITHUB_TOKEN. An expired or under-scoped one fails the job.
+      # with GITHUB_TOKEN and the last step fails the job. An expired or
+      # under-scoped one fails this step.
       #
       # Squashed with a subject commitlint accepts. Dependabot writes "Bump x
       # from a to b" and config-conventional refuses the capital B, so the
@@ -50,3 +51,13 @@ jobs:
           PR_URL: ${{ github.event.pull_request.html_url }}
           PR_TITLE: ${{ github.event.pull_request.title }}
           GH_TOKEN: ${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
+
+      # After the merge is armed, so the bump still lands. Not a required check.
+      - name: Fail if RELEASE_TOKEN is empty
+        run: |
+          if [ "$HAS_RELEASE_TOKEN" != true ]; then
+            echo "::error::RELEASE_TOKEN is empty, so this merge starts no workflow run on main."
+            exit 1
+          fi
+        env:
+          HAS_RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN != '' }}
