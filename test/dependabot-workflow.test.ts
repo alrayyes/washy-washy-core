@@ -1,11 +1,21 @@
 import { expect, test } from "bun:test";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 
 const workflow = Bun.YAML.parse(
   readFileSync(new URL("../.github/workflows/dependabot-auto-merge.yml", import.meta.url), "utf8"),
 ) as {
   on: string;
-  jobs: Record<string, { steps: { uses?: string; env?: Record<string, string> }[] }>;
+  permissions: Record<string, string>;
+  env?: Record<string, string>;
+  jobs: Record<
+    string,
+    {
+      env?: Record<string, string>;
+      steps: { uses?: string; run: string; env?: Record<string, string> }[];
+    }
+  >;
 };
 const steps = Object.values(workflow.jobs).flatMap((job) => job.steps);
 
@@ -32,4 +42,28 @@ test("no step is skipped and its failure counts", () => {
     expect(part).not.toHaveProperty("continue-on-error");
   }
   expect(steps.filter((step) => "if" in step)).toEqual([]);
+});
+
+test("the job grants GITHUB_TOKEN nothing", () => {
+  expect(workflow.permissions).toEqual({});
+  for (const job of Object.values(workflow.jobs)) {
+    expect(job).not.toHaveProperty("permissions");
+  }
+});
+
+// gh reads GITHUB_TOKEN when GH_TOKEN is empty, so an entry anywhere is a fallback.
+test("no env offers gh another token", () => {
+  for (const part of [workflow, ...Object.values(workflow.jobs), ...steps]) {
+    expect(part.env ?? {}).not.toHaveProperty("GITHUB_TOKEN");
+  }
+});
+
+test("a failed merge command fails the step", () => {
+  const bin = mkdtempSync(join(tmpdir(), "gh-stub-"));
+  writeFileSync(join(bin, "gh"), "#!/bin/sh\nexit 4\n", { mode: 0o755 });
+  const result = Bun.spawnSync(["bash", "-e", "-c", steps.at(-1)?.run ?? ""], {
+    env: { PATH: `${bin}:${process.env.PATH}`, PR_TITLE: "ci: bump x", PR_URL: "x" },
+  });
+  rmSync(bin, { recursive: true });
+  expect(result.exitCode).toBe(4);
 });
