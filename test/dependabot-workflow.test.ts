@@ -5,32 +5,18 @@ const workflow = Bun.YAML.parse(
   readFileSync(new URL("../.github/workflows/dependabot-auto-merge.yml", import.meta.url), "utf8"),
 ) as {
   on: string;
-  jobs: Record<string, { steps: { uses?: string; run: string; env?: Record<string, string> }[] }>;
+  jobs: Record<string, { steps: { uses?: string; env?: Record<string, string> }[] }>;
 };
 const steps = Object.values(workflow.jobs).flatMap((job) => job.steps);
 
 /**
  * A merge armed with GITHUB_TOKEN starts no workflow run, so main would go
- * unchecked and a fix: bump unreleased (#171). The fallback keeps bumps merging
- * where the secret is empty.
+ * unchecked and a fix: bump unreleased (#171, #184). With no fallback, gh fails on
+ * an empty secret and nothing merges.
  */
-test("a Dependabot merge is armed with RELEASE_TOKEN, falling back to GITHUB_TOKEN", () => {
+test("a Dependabot merge is armed with RELEASE_TOKEN and no fallback", () => {
   const tokens = steps.flatMap((step) => step.env?.GH_TOKEN ?? []);
-  expect(tokens).toEqual(["${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }}"]);
-});
-
-// An empty secret merges all the same and starts no run, which nobody would
-// see. The last step turns this workflow red, after the merge is armed.
-test.each([
-  ["false", 1],
-  ["true", 0],
-])("with RELEASE_TOKEN present=%s the last step exits %i", (present, exitCode) => {
-  const step = steps.at(-1);
-  expect(step?.env).toEqual({ HAS_RELEASE_TOKEN: "${{ secrets.RELEASE_TOKEN != '' }}" });
-  const result = Bun.spawnSync(["bash", "-e", "-c", step?.run ?? ""], {
-    env: { ...process.env, HAS_RELEASE_TOKEN: present },
-  });
-  expect(result.exitCode).toBe(exitCode);
+  expect(tokens).toEqual(["${{ secrets.RELEASE_TOKEN }}"]);
 });
 
 // The trigger decides which secret store is read, and it runs with the token in
@@ -40,8 +26,8 @@ test("the job holding the token runs on pull_request_target and uses no action",
   expect(steps.filter((step) => step.uses)).toEqual([]);
 });
 
-// Either key would skip a step or hide its failure while the script still passed.
-test("both steps always run and their failures count", () => {
+// Either key would skip the merge or hide that it failed.
+test("no step is skipped and its failure counts", () => {
   for (const part of [...Object.values(workflow.jobs), ...steps]) {
     expect(part).not.toHaveProperty("continue-on-error");
   }
