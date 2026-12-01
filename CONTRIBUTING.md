@@ -54,8 +54,7 @@ the matching TypeDoc fix. A TypeDoc bump drops the patch: keep
   `dependabot-auto-merge.yml` arms that with the `RELEASE_TOKEN` Actions
   secret, which its `pull_request_target` trigger can read. If the secret is
   empty the merge still happens, but it starts no workflow run, so `main` goes
-  unchecked and the bump unreleased. The job goes red when that happens. An
-  expired token turns it red too.
+  unchecked and the bump unreleased. The job goes red when that happens. An expired token also turns it red, but then nothing merges.
 - To force a version when nothing releasable has landed, put a
   `Release-As: x.y.z` footer on a commit that changes a file. release-please
   skips a commit here if it's empty or only touches the `exclude-paths` in

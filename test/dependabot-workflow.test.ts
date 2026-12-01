@@ -39,3 +39,11 @@ test("the job holding the token runs on pull_request_target and uses no action",
   expect(workflow.on).toBe("pull_request_target");
   expect(steps.filter((step) => step.uses)).toEqual([]);
 });
+
+// Either key would skip a step or hide its failure while the script still passed.
+test("both steps always run and their failures count", () => {
+  for (const part of [...Object.values(workflow.jobs), ...steps]) {
+    expect(part).not.toHaveProperty("continue-on-error");
+  }
+  expect(steps.filter((step) => "if" in step)).toEqual([]);
+});
