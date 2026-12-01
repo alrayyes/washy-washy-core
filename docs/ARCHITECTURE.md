@@ -35,9 +35,8 @@ schema/        config.schema.json, generated from the Config type by
                `bun run schema` — never hand-edited.
 scripts/       Build/tooling scripts (installing the pinned Vale binary),
                not part of the package's public surface.
-styles/        Vale style packages (Google, proselint) and this repo's own
-               vocabulary, fetched by `bun run prose:sync`.
-.tools/        The pinned Vale binary itself, installed by scripts/.
+styles/        This repo's own Vale vocabulary. The Google and proselint
+               packages come with the image .github/vale/Dockerfile pins.
 ```
 
 ## Data flow

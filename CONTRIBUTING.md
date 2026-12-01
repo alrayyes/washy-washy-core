@@ -8,10 +8,10 @@ chart and machine flow through the modules, and the naming conventions.
 ```sh
 bun install
 bun run prepare      # installs the git hooks (lefthook)
-bun run prose:sync   # fetches Vale's style packages; needed once before `check` works
 ```
 
-[gitleaks](https://github.com/gitleaks/gitleaks) has to be on your `PATH`. It scans
+[gitleaks](https://github.com/gitleaks/gitleaks) runs from the image
+`.github/gitleaks/Dockerfile` pins, so Docker has to be running. It scans
 the staged changes on every commit and the whole history on every push, and CI
 scans the whole history again on every pull request.
 

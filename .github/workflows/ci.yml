@@ -265,8 +265,6 @@ jobs:
         with:
           bun-version: 1.4.0
       - run: bun install --frozen-lockfile
-      - run: ./scripts/test-sync-vale-styles.sh
-      - run: bun run prose:sync
       - run: bun run lint:prose:advice
 
   # The commit-msg hook already reads every message, but a hook is skippable
