@@ -8,8 +8,8 @@ name: dependabot auto-merge
 
 on: pull_request_target
 
-permissions:
-  contents: read
+# RELEASE_TOKEN does the merge, so the job token needs nothing.
+permissions: {}
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
@@ -17,16 +17,13 @@ concurrency:
 
 jobs:
   auto-merge:
-    # pull_request_target runs with write access against the base repository,
-    # so it must never check out or execute the pull request's code. This job
+    # pull_request_target has the repository's secrets in reach, so it must
+    # never check out or execute the pull request's code. This job
     # runs one gh command and nothing else. The actor check is what stops a
     # branch named to look like Dependabot's from reaching it.
     if: github.event.pull_request.user.login == 'dependabot[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    permissions:
-      contents: write
-      pull-requests: write
     steps:
       # RELEASE_TOKEN because a merge made with GITHUB_TOKEN starts no workflow
       # run, so main would go unchecked and a fix: bump unreleased (#171). It is
