@@ -10,13 +10,6 @@
       "!node_modules",
       "!dist",
       "!CHANGELOG.md",
-      "!*.js",
-      "!*.jsx",
-      "!*.ts",
-      "!*.tsx",
-      "!*.json",
-      "!*.jsonc",
-      "!*.css",
       "!.claude"
     ]
   },
