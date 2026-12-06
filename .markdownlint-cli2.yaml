@@ -1,5 +1,5 @@
 config:
-  # markdownlint's own maintained list of rules that fight Prettier's
+  # markdownlint's own maintained list of rules that fight Biome's
   # layout decisions — 23 of them, including line-length (MD013), which
   # is off here for the same reason washy-washy-cli turns it off: prose
   # wraps where it reads best, a hard column limit fights that.

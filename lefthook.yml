@@ -18,9 +18,9 @@ pre-commit:
       group:
         piped: true
         jobs:
-          - name: prettier
+          - name: biome-format
             glob: "*.md"
-            run: bunx --bun prettier --write {staged_files}
+            run: bunx --bun biome format --write {staged_files}
             stage_fixed: true
           - name: markdownlint
             glob: "*.md"
@@ -30,7 +30,7 @@ pre-commit:
             run: bunx --bun markdownlint-cli2 --no-globs {staged_files}
     - name: yaml
       glob: "*.{yml,yaml}"
-      run: bunx --bun prettier --write {staged_files}
+      run: bunx --bun biome format --write {staged_files}
       stage_fixed: true
     # Error level only. Vale's warnings are style advice, and advice that
     # blocks a commit is how you teach someone to reach for --no-verify;
