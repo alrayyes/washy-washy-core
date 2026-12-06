@@ -1,7 +1,24 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "files": {
-    "includes": ["**", "!**/node_modules", "!**/dist", "!**/docs-site", "!**/reports", "!**/*.md"]
+    "includes": [
+      "**",
+      "!**/node_modules",
+      "!**/dist",
+      "!**/docs-site",
+      "!**/reports",
+      "!node_modules",
+      "!dist",
+      "!CHANGELOG.md",
+      "!*.js",
+      "!*.jsx",
+      "!*.ts",
+      "!*.tsx",
+      "!*.json",
+      "!*.jsonc",
+      "!*.css",
+      "!.claude"
+    ]
   },
   "formatter": {
     "enabled": true,
@@ -26,6 +43,22 @@
       "source": {
         "organizeImports": "on"
       }
+    }
+  },
+  "markdown": {
+    "parser": {
+      "frontmatter": true
+    },
+    "formatter": {
+      "enabled": true
+    },
+    "linter": {
+      "enabled": false
+    }
+  },
+  "yaml": {
+    "formatter": {
+      "enabled": true
     }
   }
 }

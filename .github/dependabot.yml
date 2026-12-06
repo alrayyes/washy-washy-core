@@ -22,7 +22,7 @@ updates:
         patterns:
           - "@biomejs/*"
           - "@commitlint/*"
-          - prettier
+          - biome
           - markdownlint-cli2
           - lefthook
     ignore:

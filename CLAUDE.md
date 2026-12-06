@@ -32,10 +32,10 @@ schema` regenerates it from the `Config` type via
   same files as `@washy-washy/core`. It was a separate build until 2.0.0, and
   `washy-washy-web` and `washy-washy-pdf` still import it, so don't drop the
   export.
-- **A bare `prettier --write .` reformats the TypeScript too**, fighting
-  Biome's formatting and mangling every source file, unless `.prettierignore`
-  is doing its job. Prettier is scoped to Markdown/YAML on purpose — if
-  `bun run format` ever touches a `.ts` file, `.prettierignore` broke, not
+- **A bare `biome format --write .` reformats the TypeScript too**, fighting
+  Biome's formatting and mangling every source file, unless `.biomeignore`
+  is doing its job. Biome is scoped to Markdown/YAML on purpose — if
+  `bun run format` ever touches a `.ts` file, `.biomeignore` broke, not
   Biome.
 - **`DEFAULT_MACHINE`/`DIST_MACHINE` (`data/machine.json`, `.dist`) didn't
   come over from `washy-washy-cli`'s pre-split `packages/core`, on purpose.**
