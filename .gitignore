@@ -23,7 +23,6 @@ logs
 .env.local
 
 # caches
-.eslintcache
 .cache
 *.tsbuildinfo
 
