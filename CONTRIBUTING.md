@@ -15,11 +15,25 @@ bun run prepare      # installs the git hooks (lefthook)
 the staged changes on every commit and the whole history on every push, and CI
 scans the whole history again on every pull request.
 
-## TypeDoc patch
+## Overrides and the TypeDoc patch
+
+`package.json` forces `minimatch`, `qs` and `katex` past what TypeDoc, Stryker
+and markdownlint declare, so `bun audit` stays clean. Each is a pinned
+`devDependency` that `overrides` points at with `$name`.
+
+`test/overrides.test.ts` fails once an override stops earning its place: when
+every installed package asks for a range that already accepts the pinned version.
+That comes with the Dependabot bump that makes the override removable, so there's
+no ticket to remember. When it fails, delete the override and its `devDependency`,
+then run `bun audit`. `katex` is the exception and the test skips it:
+`micromark-extension-math`, which markdownlint reaches, asks for `^0.16.0`, and
+its maintainers [won't prioritise a change](https://github.com/micromark/micromark-extension-math/issues/16).
 
 The `minimatch` override is a major TypeDoc doesn't ask for, so `patches/` carries
 the matching TypeDoc fix. A TypeDoc bump drops the patch: keep
-`test/typedoc-glob.test.ts` green, or carry the patch forward.
+`test/typedoc-glob.test.ts` green, or carry the patch forward. Once TypeDoc
+ships the fix itself ([TypeDoc pull request 3151](https://github.com/TypeStrong/typedoc/pull/3151)),
+drop the patch, that test and the override together.
 
 ## Workflow
 
