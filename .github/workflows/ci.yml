@@ -58,6 +58,7 @@ jobs:
           pip install lcov_cobertura==2.1.1
           mkdir -p site/reports/tests site/reports/coverage
           cp junit.xml site/reports/tests/unit.xml
+          python3 scripts/tests-index.py site/reports/tests
           cp coverage/lcov.info site/reports/coverage/lcov.info
           lcov_cobertura coverage/lcov.info --output site/reports/coverage/coverage.xml
           genhtml coverage/lcov.info --output-directory site/reports/coverage --quiet
