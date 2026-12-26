@@ -60,7 +60,7 @@
     "qs": "$qs"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
+    "@biomejs/biome": "2.6.11",
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
     "@commitlint/types": "21.3.0",
@@ -70,8 +70,8 @@
     "@types/bun": "1.4.5",
     "katex": "0.19.1",
     "knip": "6.58.0",
-    "lefthook": "2.3.2",
-    "markdownlint-cli2": "0.24.2",
+    "lefthook": "2.3.3",
+    "markdownlint-cli2": "0.25.0",
     "minimatch": "11.0.12",
     "qs": "6.17.2",
     "sort-package-json": "4.1.0",
