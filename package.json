@@ -74,7 +74,7 @@
     "markdownlint-cli2": "0.25.0",
     "minimatch": "11.0.27",
     "qs": "6.17.2",
-    "sort-package-json": "4.2.0",
+    "sort-package-json": "4.2.1",
     "ts-json-schema-generator": "3.0.0",
     "tsd": "0.33.0",
     "tsdown": "0.23.10",
